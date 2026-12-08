@@ -10,7 +10,13 @@ export default function Footer() {
         <p className="font-body-md text-sm text-on-surface-variant max-w-xs leading-relaxed">
           123 Sacred Path, Banjara Hills<br />
           Hyderabad, Telangana 500034<br />
-          info@templesanctuary.org
+          <a href="mailto:info@templesanctuary.org" className="hover:text-on-background transition-colors">
+            info@templesanctuary.org
+          </a>
+          <br />
+          <a href="tel:+919876543210" className="hover:text-on-background transition-colors">
+            +91 98765 43210
+          </a>
         </p>
       </div>
 
@@ -35,6 +41,9 @@ export default function Footer() {
           </Link>
           <Link href="/contact" className="text-on-surface-variant hover:text-on-background transition-colors">
             Contact
+          </Link>
+          <Link href="/terms" className="text-on-surface-variant hover:text-on-background transition-colors">
+            Terms of Use
           </Link>
         </nav>
       </div>

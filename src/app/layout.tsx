@@ -29,6 +29,10 @@ const libreCaslon = Libre_Caslon_Text({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://eyeingta.in"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Temple Sanctuary | A Sanctuary for the Soul",
   description:
     "Experience divine tranquility, sacred rituals, daily darshan timings, seva bookings, and spiritual peace at Temple Sanctuary.",
@@ -57,6 +61,96 @@ export default function RootLayout({
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://eyeingta.in/#website",
+                  url: "https://eyeingta.in",
+                  name: "Temple Sanctuary",
+                  description:
+                    "Experience divine tranquility, sacred rituals, daily darshan timings, seva bookings, and spiritual peace at Temple Sanctuary.",
+                  inLanguage: "en",
+                },
+                {
+                  "@type": ["Organization", "LocalBusiness", "HinduTemple"],
+                  "@id": "https://eyeingta.in/#organization",
+                  name: "Temple Sanctuary",
+                  url: "https://eyeingta.in",
+                  telephone: "+91-98765-43210",
+                  email: "info@templesanctuary.org",
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: "123 Sacred Path, Banjara Hills",
+                    addressLocality: "Hyderabad",
+                    addressRegion: "Telangana",
+                    postalCode: "500034",
+                    addressCountry: "IN",
+                  },
+                  openingHoursSpecification: [
+                    {
+                      "@type": "OpeningHoursSpecification",
+                      dayOfWeek: [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday",
+                      ],
+                      opens: "06:00",
+                      closes: "13:00",
+                    },
+                    {
+                      "@type": "OpeningHoursSpecification",
+                      dayOfWeek: [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday",
+                      ],
+                      opens: "15:30",
+                      closes: "21:00",
+                    },
+                  ],
+                  sameAs: [
+                    "https://www.instagram.com/templesanctuary",
+                    "https://www.youtube.com/@templesanctuary",
+                    "https://www.facebook.com/templesanctuary",
+                    "https://x.com/templesanctuary",
+                  ],
+                },
+                {
+                  "@type": "WebPage",
+                  "@id": "https://eyeingta.in/#webpage",
+                  url: "https://eyeingta.in",
+                  name: "Temple Sanctuary | A Sanctuary for the Soul",
+                  isPartOf: { "@id": "https://eyeingta.in/#website" },
+                  about: { "@id": "https://eyeingta.in/#organization" },
+                },
+                {
+                  "@type": "OfferCatalog",
+                  "@id": "https://eyeingta.in/#offerings",
+                  name: "Sacred Seva & Temple Offerings",
+                  itemListElement: [
+                    { "@type": "Offer", name: "Maha Annadanam" },
+                    { "@type": "Offer", name: "Daily Archana & Puja" },
+                    { "@type": "Offer", name: "Vedic Vidyadaanam" },
+                    { "@type": "Offer", name: "Gau Samrakshana Seva" },
+                  ],
+                },
+              ],
+            }),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col font-sans">
