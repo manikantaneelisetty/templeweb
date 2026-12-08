@@ -1,3 +1,6 @@
+// Removed: TimingsSkeleton and ContentSkeleton — exported but never imported anywhere.
+// Kept: Skeleton (base), HeroSkeleton, CardGridSkeleton, and PageSkeleton (used by loading.tsx).
+
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
@@ -33,46 +36,11 @@ export function CardGridSkeleton() {
   );
 }
 
-export function ContentSkeleton() {
-  return (
-    <div className="w-full max-w-5xl mx-auto py-16 px-6 flex flex-col gap-6">
-      <Skeleton className="w-40 h-8 rounded-lg" />
-      <Skeleton className="w-full h-4 rounded" />
-      <Skeleton className="w-11/12 h-4 rounded" />
-      <Skeleton className="w-4/5 h-4 rounded" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
-        <Skeleton className="w-full h-64 rounded-2xl" />
-        <div className="flex flex-col gap-4 justify-center">
-          <Skeleton className="w-3/4 h-8 rounded-lg" />
-          <Skeleton className="w-full h-4 rounded" />
-          <Skeleton className="w-full h-4 rounded" />
-          <Skeleton className="w-2/3 h-4 rounded" />
-          <Skeleton className="w-36 h-10 rounded-full mt-2" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function TimingsSkeleton() {
-  return (
-    <div className="w-full max-w-4xl mx-auto py-12 px-6">
-      <Skeleton className="w-56 h-10 mb-8 mx-auto rounded-lg" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {[1, 2, 3, 4].map((i) => (
-          <Skeleton key={i} className="h-28 rounded-2xl" />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function PageSkeleton() {
   return (
     <div className="w-full min-h-screen pt-[88px] flex flex-col bg-white">
       <HeroSkeleton />
       <CardGridSkeleton />
-      <ContentSkeleton />
     </div>
   );
 }

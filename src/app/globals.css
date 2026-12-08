@@ -2,9 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Design tokens ──────────────────────────────────────────────── */
 :root {
+  /* Base */
   --background: #f9f9f9;
   --foreground: #1b1b1b;
+
+  /* Temple brand palette (single source of truth) */
+  --temple-dark:  #4a2522;
+  --temple-mid:   #7d3c2b;
+  --temple-warm:  #a45437;
+  --temple-gold:  #ffdfba;
+  --temple-cream: #faf8f5;
+
+  /* Radii — 3 values only */
+  --radius-sm: 0.75rem;  /* 12px — inputs, tags, small badges */
+  --radius-md: 1.5rem;   /* 24px — cards, panels */
+  --radius-lg: 3rem;     /* 48px — full-screen image blocks */
+
+  /* Shadows — 2 values only */
+  --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-raised: 0 8px 32px rgba(0, 0, 0, 0.18);
+
+  /* Layout */
+  --navbar-h: 88px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -14,12 +35,15 @@
   }
 }
 
+/* ─── Base ───────────────────────────────────────────────────────── */
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
 }
 
+/* ─── Material Symbols ───────────────────────────────────────────── */
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined' !important;
   font-weight: normal;
@@ -35,3 +59,34 @@ body {
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
 }
+
+/* ─── Scroll animations (shared — defined once, used by all pages) ── */
+@keyframes instantFadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes instantReveal {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to   { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+.hero-fade-up { animation: instantFadeUp 0.6s ease-out forwards; opacity: 0; }
+.hero-reveal  { animation: instantReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
+
+.scroll-anim { will-change: transform, opacity, clip-path; }
+
+.scroll-fade-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.scroll-fade-left.is-visible { opacity: 1; transform: translateX(0); }
+
+.scroll-fade-right { opacity: 0; transform: translateX(40px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.scroll-fade-right.is-visible { opacity: 1; transform: translateX(0); }
+
+.scroll-fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.scroll-fade-up.is-visible { opacity: 1; transform: translateY(0); }
+
+.scroll-reveal-text { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 0.7s ease-out, clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.scroll-reveal-text.is-visible { opacity: 1; clip-path: inset(0 0 0 0); }
+
+.anim-delay-1 { animation-delay: 0.1s; transition-delay: 0.1s; }
+.anim-delay-2 { animation-delay: 0.2s; transition-delay: 0.2s; }
+.anim-delay-3 { animation-delay: 0.3s; transition-delay: 0.3s; }
